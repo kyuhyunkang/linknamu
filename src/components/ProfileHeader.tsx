@@ -1,9 +1,9 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 
 type Props = {
   name: string;
   bio: string;
-  image: string;
+  image: StaticImageData;
 };
 
 export default function ProfileHeader({ name, bio, image }: Props) {
@@ -15,6 +15,7 @@ export default function ProfileHeader({ name, bio, image }: Props) {
         width={112}
         height={112}
         priority
+        placeholder="blur"
         className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-md dark:border-neutral-800"
       />
       <h1 className="mt-4 text-2xl font-bold">{name}</h1>
