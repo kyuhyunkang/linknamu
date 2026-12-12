@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: `${profile.name} | 링크나무`,
-  description: profile.bio,
+  description: profile.bio.join(" · "),
 };
 
 export const viewport: Viewport = {

@@ -2,7 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 
 type Props = {
   name: string;
-  bio: string;
+  bio: string[];
   image: StaticImageData;
 };
 
@@ -19,7 +19,11 @@ export default function ProfileHeader({ name, bio, image }: Props) {
         className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-md dark:border-neutral-800"
       />
       <h1 className="mt-4 text-2xl font-bold">{name}</h1>
-      <p className="mt-1 text-neutral-600 dark:text-neutral-400">{bio}</p>
+      <div className="mt-2 space-y-0.5 text-neutral-600 dark:text-neutral-400">
+        {bio.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </div>
     </header>
   );
 }
